@@ -10,7 +10,7 @@ The React + Vite app behind Muhammad Nasir's one-page portfolio. Muhammad is a W
 
 ## Sections
 
-A single scrolling page: Hero, About, Experience & education, Technologies, Projects, Services, and Contact — with a sticky navigation bar and smooth-scroll anchor links.
+A single scrolling page: Hero, About, Experience, Education, Technologies, Selected Work, Services, and Contact — with a sticky navigation bar and smooth-scroll anchor links. The Selected Work section highlights Muhammad's daily WordPress builds (typically 5–10 pages, solo, AI-assisted), custom plugin development, and theme customization.
 
 ## Tech stack
 

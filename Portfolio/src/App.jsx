@@ -5,7 +5,7 @@ const NAV_LINKS = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "technologies", label: "Technologies" },
-  { id: "projects", label: "Projects" },
+  { id: "work", label: "Work" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },
 ];
@@ -19,11 +19,19 @@ const EXPERIENCE = [
     location: "Islamabad, Pakistan · On-site",
     current: true,
     points: [
-      "Building modern WordPress websites with AI-assisted workflows",
-      "Focus on performance, UX, and clean, maintainable development",
-      "WordPress development and general web development for client projects",
+      "Build a complete WordPress website roughly every day, solo and end-to-end — typically 5–10 pages per site",
+      "Use an AI-assisted workflow to deliver fast without compromising quality, performance, or UX",
+      "Develop custom WordPress plugins and customize themes to match each client's requirements",
+      "Focus on clean, maintainable development that clients can easily manage after handover",
     ],
-    skills: ["WordPress Development", "Web Development", "Performance", "UX"],
+    skills: [
+      "WordPress Development",
+      "Plugin Development",
+      "Theme Customization",
+      "AI-Assisted Development",
+      "Performance",
+      "UX",
+    ],
   },
   {
     role: "Junior WordPress Developer",
@@ -59,8 +67,16 @@ const TECH_GROUPS = [
     items: ["React.js", "JavaScript", "HTML", "CSS", "Bootstrap", "Responsive Web Design"],
   },
   {
-    title: "CMS & E-commerce",
-    items: ["WordPress", "WooCommerce", "Elementor", "Wix", "SEO"],
+    title: "WordPress & E-commerce",
+    items: [
+      "WordPress",
+      "Plugin Development",
+      "Theme Customization",
+      "WooCommerce",
+      "Elementor",
+      "Wix",
+      "SEO",
+    ],
   },
   {
     title: "Backend & Data",
@@ -72,37 +88,55 @@ const TECH_GROUPS = [
   },
 ];
 
-const PROJECTS = [
+const SELECTED_WORK = [
+  {
+    title: "Daily WordPress Website Builds",
+    type: "What I build every day",
+    description:
+      "In my current role I build a complete WordPress website roughly every day, on my own from start to finish — typically 5–10 pages, responsive, SEO-friendly, and ready for the client to manage after handover. AI-assisted workflows help me move fast while keeping quality, performance, and UX high.",
+    tech: ["WordPress", "Elementor", "AI-Assisted Workflow", "SEO", "Responsive Design"],
+    link: null,
+    note: "Current role · AI Nexus Solution",
+  },
+  {
+    title: "Custom Plugin Development",
+    type: "WordPress capability",
+    description:
+      "When a site needs functionality beyond what themes and off-the-shelf plugins offer, I build custom WordPress plugins tailored to the exact requirement — clean, maintainable code that fits the site instead of bloating it.",
+    tech: ["WordPress", "PHP", "Custom Features", "Clean Code"],
+    link: null,
+    note: "Day-to-day capability",
+  },
+  {
+    title: "Theme Customization",
+    type: "WordPress capability",
+    description:
+      "I customize WordPress themes to match a brand and a brief — layouts, styling, and structure adapted so each site looks purpose-built, stays responsive on every device, and remains easy to update.",
+    tech: ["WordPress", "Elementor", "CSS", "Responsive Design"],
+    link: null,
+    note: "Day-to-day capability",
+  },
   {
     title: "Zeest Media",
-    type: "Company Website",
+    type: "Delivered company website",
     description:
       "Website for a full-service digital marketing and media agency offering SEO, web development, content marketing, and branding — built to improve online visibility and support business growth.",
     tech: ["HTML", "Tailwind", "JavaScript", "React.js", "Next.js"],
-    link: "https://staging.zeestmedia.com/",
-    linkLabel: "View live site",
-  },
-  {
-    title: "TESAQ",
-    type: "Corporate Website",
-    description:
-      "Full corporate website for TESAQ LLC, an Islamabad-based IT services firm, with custom layouts, responsive design, and structured service pages covering telecom, cloud, data, DevOps, and consulting.",
-    tech: ["WordPress", "WooCommerce", "PHP", "Elementor", "Responsive Design"],
-    link: "https://tesaq.com",
-    linkLabel: "View live site",
+    link: null,
+    note: "Delivered & handed over",
   },
   {
     title: "JPM Home Lets Ltd",
-    type: "Client Website",
+    type: "Delivered client website",
     description:
-      "A completed client website project, delivered as a modern, responsive site for the business.",
+      "A completed client website project, delivered as a modern, responsive site for the business and handed over to the client.",
     tech: ["WordPress", "Responsive Design"],
     link: null,
-    linkLabel: null,
+    note: "Delivered & handed over",
   },
   {
     title: "Fresh-Hub",
-    type: "Full-Stack Application",
+    type: "Full-stack application",
     description:
       "React application with a Bootstrap UI and an Express.js backend for JWT-based authentication, secure public and private routes for role-based access, and PostgreSQL for user data.",
     tech: ["React.js", "Bootstrap", "Express.js", "PostgreSQL", "JWT"],
@@ -113,34 +147,34 @@ const PROJECTS = [
 
 const SERVICES = [
   {
-    title: "WordPress Development",
+    title: "WordPress Website Development",
     description:
-      "Modern, fast WordPress websites — custom layouts, theme customization, and clean structure that is easy to maintain and grow.",
+      "Complete, modern WordPress websites built end-to-end — typically 5–10 pages, responsive, SEO-friendly, and delivered ready to manage. This is my day-to-day work.",
   },
   {
-    title: "React Frontend Development",
+    title: "Custom Plugin Development",
     description:
-      "Responsive, component-based interfaces with React.js and JavaScript, built mobile-first with attention to usability.",
+      "Bespoke WordPress plugins for the functionality your site actually needs, written cleanly so they stay maintainable as your site grows.",
   },
   {
-    title: "E-commerce Solutions",
+    title: "Theme Customization",
+    description:
+      "Existing themes adapted to your brand and requirements — layouts, styling, and structure refined until the site feels purpose-built.",
+  },
+  {
+    title: "WooCommerce E-commerce",
     description:
       "WooCommerce stores with product setup, payment integration, and a smooth shopping experience across devices.",
   },
   {
-    title: "Wix Websites",
+    title: "React Frontend Development",
     description:
-      "Modern, SEO-friendly Wix websites for businesses, portfolios, and brands that need a polished online presence.",
+      "Responsive, component-based interfaces with React.js and JavaScript, including REST API integration, built mobile-first.",
   },
   {
     title: "Performance & SEO",
     description:
-      "Speed optimization and SEO best practices — lean assets, semantic structure, and Core Web Vitals-friendly builds.",
-  },
-  {
-    title: "API Integration",
-    description:
-      "REST API integration in React and WordPress for dynamic content, authentication, and third-party services.",
+      "Speed optimization and SEO best practices — lean assets, semantic structure, and Core Web Vitals-friendly builds, accelerated with AI-assisted workflows.",
   },
 ];
 
@@ -177,14 +211,17 @@ const CONTACTS = [
 ];
 
 const ROTATING_ROLES = [
-  "WordPress websites",
-  "React interfaces",
+  "complete WordPress websites",
+  "custom WordPress plugins",
+  "customized WordPress themes",
   "WooCommerce stores",
   "fast, SEO-friendly sites",
 ];
 
 const MARQUEE_ITEMS = [
   "WordPress",
+  "Plugin Development",
+  "Theme Customization",
   "React.js",
   "JavaScript",
   "WooCommerce",
@@ -192,15 +229,14 @@ const MARQUEE_ITEMS = [
   "SEO",
   "Responsive Design",
   "Performance",
-  "Wix",
-  "PostgreSQL",
   "Git & GitHub",
   "AI-Assisted Development",
 ];
 
 const STATS = [
+  { value: 1, suffix: " / day", label: "Website build pace" },
+  { display: "5–10", label: "Pages per build" },
   { value: 3, label: "Professional roles" },
-  { value: 4, label: "Featured projects" },
   { value: 16, label: "Skills on LinkedIn" },
 ];
 
@@ -223,12 +259,16 @@ function ArrowIcon() {
   );
 }
 
-function Stat({ value, label }) {
+function Stat({ value, display, suffix, label }) {
   const numberRef = useRef(null);
 
   useEffect(() => {
     const el = numberRef.current;
     if (!el) return undefined;
+    if (display || value == null) {
+      el.textContent = display ?? "";
+      return undefined;
+    }
     if (
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
@@ -258,12 +298,13 @@ function Stat({ value, label }) {
       observer.disconnect();
       if (frame) cancelAnimationFrame(frame);
     };
-  }, [value]);
+  }, [value, display]);
 
   return (
     <div className="stat">
       <span className="stat-value">
-        <span ref={numberRef}>0</span>
+        <span ref={numberRef}>{display ?? 0}</span>
+        {suffix ? <span className="stat-suffix">{suffix}</span> : null}
       </span>
       <span className="stat-label">{label}</span>
     </div>
@@ -541,15 +582,18 @@ export default function App() {
                 </span>
               </h1>
               <p className="hero-intro">
-                I&apos;m a WordPress developer based in Taxila, Pakistan,
-                currently at AI Nexus Solution. I build fast, responsive,
-                user-focused websites with WordPress and React, and I care
-                about clean code that stays easy to maintain.
+                I&apos;m a WordPress developer at AI Nexus Solution who
+                builds a complete WordPress website roughly every day —
+                solo, end-to-end, typically 5–10 pages — using an
+                AI-assisted workflow. I also develop custom plugins and
+                customize themes, with a focus on speed, UX, and clean code
+                clients can maintain after handover.
               </p>
               <p className="hero-rotating">
                 <span className="visually-hidden">
-                  I build WordPress websites, React interfaces, WooCommerce
-                  stores, and fast, SEO-friendly sites.
+                  I build complete WordPress websites, custom WordPress
+                  plugins, customized WordPress themes, WooCommerce stores,
+                  and fast, SEO-friendly sites.
                 </span>
                 <span aria-hidden="true">
                   I build{" "}
@@ -558,7 +602,7 @@ export default function App() {
                 </span>
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#projects" {...magneticProps}>
+                <a className="button button-primary" href="#work" {...magneticProps}>
                   View my work
                 </a>
                 <a className="button button-ghost" href="#contact">
@@ -567,14 +611,14 @@ export default function App() {
               </div>
               <ul className="hero-chips" aria-label="Core skills">
                 <li>WordPress</li>
+                <li>Plugin Development</li>
+                <li>Theme Customization</li>
                 <li>React.js</li>
-                <li>Responsive Design</li>
-                <li>SEO</li>
-                <li>Performance</li>
+                <li>SEO &amp; Performance</li>
               </ul>
               <div className="stats-row" aria-label="Portfolio highlights">
                 {STATS.map((stat) => (
-                  <Stat key={stat.label} value={stat.value} label={stat.label} />
+                  <Stat key={stat.label} {...stat} />
                 ))}
               </div>
             </div>
@@ -646,11 +690,14 @@ export default function App() {
                   maintainable websites and applications.
                 </p>
                 <p>
-                  Today I focus on WordPress and modern frontend development,
-                  paying close attention to performance, usability, and code
-                  quality — so the sites I deliver are not only good-looking,
-                  but fast, reliable, and effective for the businesses behind
-                  them.
+                  Today, at AI Nexus Solution, I build a complete WordPress
+                  website roughly every day on my own — typically 5–10
+                  pages, from first layout to final handover — using AI in
+                  my workflow to move fast without cutting corners. I also
+                  develop custom plugins and customize themes, paying close
+                  attention to performance, usability, and code quality, so
+                  every site is fast, reliable, and effective for the
+                  business behind it.
                 </p>
                 <p>
                   Alongside client work, I&apos;m learning Golang and exploring
@@ -662,20 +709,21 @@ export default function App() {
                 <div className="card reveal reveal-right" style={{ "--reveal-delay": "120ms" }}>
                   <h3>What I bring</h3>
                   <ul className="check-list">
-                    <li>Performance-optimized, lightweight builds</li>
-                    <li>Mobile-first responsive design</li>
-                    <li>SEO-friendly structure and content</li>
-                    <li>API integrations and dynamic content</li>
-                    <li>Clean, maintainable code</li>
+                    <li>Solo, end-to-end delivery — a full site roughly every day</li>
+                    <li>Custom plugin development &amp; theme customization</li>
+                    <li>AI-assisted workflow for fast, consistent delivery</li>
+                    <li>Performance-optimized, mobile-first, SEO-friendly builds</li>
+                    <li>Clean, maintainable code clients can manage</li>
                   </ul>
                 </div>
                 <div className="card card-accent reveal reveal-right" style={{ "--reveal-delay": "240ms" }}>
                   <h3>Currently learning</h3>
                   <p>
                     <strong>Golang</strong> for high-performance backend
-                    services, and <strong>AI-assisted development</strong> —
-                    new tools and patterns that make websites smarter and
-                    development faster.
+                    services, alongside deeper{" "}
+                    <strong>AI-assisted development</strong> — the tools and
+                    patterns that already help me ship a complete website a
+                    day, and make each build smarter.
                   </p>
                 </div>
               </div>
@@ -689,7 +737,7 @@ export default function App() {
             <SectionHeading
               eyebrow="Experience"
               title="Where I've worked"
-              intro="From frontend internship to WordPress developer — a steady focus on building real websites for real businesses."
+              intro="From frontend internship to building a complete WordPress website roughly every day — real sites, for real businesses, delivered solo."
             />
             <h3 id="experience-heading" className="visually-hidden">
               Work experience and education
@@ -781,18 +829,18 @@ export default function App() {
         </section>
 
         {/* ---------- Projects ---------- */}
-        <section id="projects" className="section section-alt" aria-labelledby="projects-heading">
+        <section id="work" className="section section-alt" aria-labelledby="work-heading">
           <div className="container">
             <SectionHeading
-              eyebrow="Projects"
-              title="Selected work"
-              intro="Client websites and applications built with WordPress, React, and modern tooling."
+              eyebrow="Selected Work"
+              title="What I build, day to day"
+              intro="Client websites are handed over to their owners after delivery, so instead of links that disappear, here is the work itself: the builds I ship every day, the capabilities behind them, and delivered projects."
             />
-            <h3 id="projects-heading" className="visually-hidden">
-              Project list
+            <h3 id="work-heading" className="visually-hidden">
+              Selected work and capabilities
             </h3>
             <div className="project-grid">
-              {PROJECTS.map((project, index) => (
+              {SELECTED_WORK.map((project, index) => (
                 <article
                   key={project.title}
                   className="card project-card tilt-card reveal"
@@ -818,7 +866,7 @@ export default function App() {
                       <ArrowIcon />
                     </a>
                   ) : (
-                    <p className="project-note">Completed client project</p>
+                    <p className="project-note">{project.note}</p>
                   )}
                 </article>
               ))}

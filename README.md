@@ -8,7 +8,7 @@ Personal portfolio of **Muhammad Nasir**, a WordPress developer based in Taxila,
 
 ## About
 
-Muhammad specializes in web development — WordPress and React in particular — building efficient, scalable, and user-focused websites and applications with clean, maintainable code. He is currently a WordPress Developer at AI Nexus Solution, is learning Golang, and is exploring how AI tools and patterns can improve the way websites are built.
+Muhammad is a WordPress Developer at AI Nexus Solution, where he builds a complete WordPress website roughly every day, solo and end-to-end — typically 5–10 pages — using an AI-assisted workflow. He also develops custom WordPress plugins and customizes themes, with a focus on performance, UX, and clean, maintainable code. He is learning Golang alongside his web development work.
 
 ## What's inside
 
@@ -16,9 +16,10 @@ The portfolio is a fast, fully responsive **one-page** site with sections for:
 
 - Hero / introduction
 - About
-- Experience & education
+- Experience
+- Education
 - Technologies
-- Projects
+- Selected Work (daily builds, plugin/theme capabilities, delivered projects)
 - Services
 - Contact
 
