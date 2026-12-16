@@ -327,6 +327,8 @@ export default function App() {
   const [roleText, setRoleText] = useState(ROTATING_ROLES[0]);
   const progressRef = useRef(null);
   const cursorGlowRef = useRef(null);
+  const timelineRef = useRef(null);
+  const timelineFillRef = useRef(null);
 
   /* Typing / rotating role words in the hero */
   useEffect(() => {
@@ -403,6 +405,56 @@ export default function App() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("pointermove", onPointerMove);
+    };
+  }, []);
+
+  /* Experience timeline: gradient line fills as you scroll through it */
+  useEffect(() => {
+    const timeline = timelineRef.current;
+    const fill = timelineFillRef.current;
+    if (!timeline || !fill) return undefined;
+    const items = Array.from(timeline.querySelectorAll(".timeline-item"));
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      fill.style.transform = "scaleY(1)";
+      items.forEach((item) => item.classList.add("is-active"));
+      return undefined;
+    }
+
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const rect = timeline.getBoundingClientRect();
+      // The fill reaches the point ~62% down the viewport, so it grows
+      // ahead of what the reader is looking at.
+      const trigger = window.innerHeight * 0.62;
+      const progress = Math.min(
+        Math.max((trigger - rect.top) / Math.max(rect.height, 1), 0),
+        1,
+      );
+      fill.style.transform = `scaleY(${progress})`;
+      const fillEndY = rect.top + rect.height * progress;
+      items.forEach((item) => {
+        const marker = item.querySelector(".timeline-marker");
+        const markerY = marker
+          ? marker.getBoundingClientRect().top + marker.offsetHeight / 2
+          : item.getBoundingClientRect().top;
+        item.classList.toggle("is-active", fillEndY >= markerY - 4);
+      });
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
     };
   }, []);
 
@@ -743,7 +795,10 @@ export default function App() {
               Work experience and education
             </h3>
 
-            <ol className="timeline">
+            <ol className="timeline" ref={timelineRef}>
+              <span className="timeline-track" aria-hidden="true">
+                <span ref={timelineFillRef} className="timeline-fill" />
+              </span>
               {EXPERIENCE.map((job, index) => (
                 <li
                   key={`${job.company}-${job.period}`}
@@ -782,23 +837,44 @@ export default function App() {
               ))}
             </ol>
 
+          </div>
+        </section>
+
+        {/* ---------- Education ---------- */}
+        <section id="education" className="section education-section" aria-labelledby="education-heading">
+          <div className="container">
+            <SectionHeading eyebrow="Education" title="Academic foundation" />
             <article className="card education-card reveal reveal-zoom">
-              <p className="eyebrow">Education</p>
-              <h3>Diploma of Associate Engineering — Computer Information Technology</h3>
-              <p className="timeline-company">
-                International Islamic University, Islamabad · Sep 2022 — Jul 2025
-              </p>
-              <p>
-                Core concepts of programming, web development, databases, and
-                networking, with hands-on experience in HTML, CSS, and
-                Bootstrap.
-              </p>
+              <div className="education-main">
+                <h3 id="education-heading">
+                  Diploma of Associate Engineering — Computer Information
+                  Technology
+                </h3>
+                <p className="timeline-company">
+                  International Islamic University, Islamabad
+                </p>
+                <p>
+                  Core concepts of programming, web development, databases,
+                  and networking — the foundation behind the practical,
+                  delivery-focused work I do today.
+                </p>
+              </div>
+              <div className="education-side">
+                <p className="education-period">Sep 2022 — Jul 2025</p>
+                <ul className="chip-list" aria-label="Education focus areas">
+                  <li>Programming</li>
+                  <li>Web Development</li>
+                  <li>Databases</li>
+                  <li>Networking</li>
+                  <li>HTML · CSS · Bootstrap</li>
+                </ul>
+              </div>
             </article>
           </div>
         </section>
 
         {/* ---------- Technologies ---------- */}
-        <section id="technologies" className="section" aria-labelledby="technologies-heading">
+        <section id="technologies" className="section section-alt" aria-labelledby="technologies-heading">
           <div className="container">
             <SectionHeading
               eyebrow="Technologies"
@@ -829,7 +905,7 @@ export default function App() {
         </section>
 
         {/* ---------- Projects ---------- */}
-        <section id="work" className="section section-alt" aria-labelledby="work-heading">
+        <section id="work" className="section" aria-labelledby="work-heading">
           <div className="container">
             <SectionHeading
               eyebrow="Selected Work"
@@ -843,7 +919,7 @@ export default function App() {
               {SELECTED_WORK.map((project, index) => (
                 <article
                   key={project.title}
-                  className="card project-card tilt-card reveal"
+                  className={`card project-card tilt-card reveal${index === 0 ? " project-card-featured" : ""}`}
                   style={{ "--reveal-delay": `${(index % 2) * 130}ms` }}
                   {...tiltProps}
                 >
@@ -875,7 +951,7 @@ export default function App() {
         </section>
 
         {/* ---------- Services ---------- */}
-        <section id="services" className="section" aria-labelledby="services-heading">
+        <section id="services" className="section section-alt" aria-labelledby="services-heading">
           <div className="container">
             <SectionHeading
               eyebrow="Services"
@@ -905,7 +981,7 @@ export default function App() {
         </section>
 
         {/* ---------- Contact ---------- */}
-        <section id="contact" className="section section-alt" aria-labelledby="contact-heading">
+        <section id="contact" className="section" aria-labelledby="contact-heading">
           <div className="container">
             <SectionHeading
               eyebrow="Contact"
