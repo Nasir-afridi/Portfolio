@@ -10,7 +10,17 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage
 *.local
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Deployment / hosting local state
+.netlify
+.vercel
 
 # Editor directories and files
 .vscode/*
