@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const NAV_LINKS = [
   { id: "home", label: "Home" },
@@ -176,6 +176,34 @@ const CONTACTS = [
   },
 ];
 
+const ROTATING_ROLES = [
+  "WordPress websites",
+  "React interfaces",
+  "WooCommerce stores",
+  "fast, SEO-friendly sites",
+];
+
+const MARQUEE_ITEMS = [
+  "WordPress",
+  "React.js",
+  "JavaScript",
+  "WooCommerce",
+  "Elementor",
+  "SEO",
+  "Responsive Design",
+  "Performance",
+  "Wix",
+  "PostgreSQL",
+  "Git & GitHub",
+  "AI-Assisted Development",
+];
+
+const STATS = [
+  { value: 3, label: "Professional roles" },
+  { value: 4, label: "Featured projects" },
+  { value: 16, label: "Skills on LinkedIn" },
+];
+
 function ArrowIcon() {
   return (
     <svg
@@ -195,6 +223,53 @@ function ArrowIcon() {
   );
 }
 
+function Stat({ value, label }) {
+  const numberRef = useRef(null);
+
+  useEffect(() => {
+    const el = numberRef.current;
+    if (!el) return undefined;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      !("IntersectionObserver" in window)
+    ) {
+      el.textContent = String(value);
+      return undefined;
+    }
+    let frame;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const duration = 1100;
+        const tick = (now) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = String(Math.round(value * eased));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [value]);
+
+  return (
+    <div className="stat">
+      <span className="stat-value">
+        <span ref={numberRef}>0</span>
+      </span>
+      <span className="stat-label">{label}</span>
+    </div>
+  );
+}
+
 function SectionHeading({ eyebrow, title, intro }) {
   return (
     <div className="section-heading reveal">
@@ -208,6 +283,133 @@ function SectionHeading({ eyebrow, title, intro }) {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const [roleText, setRoleText] = useState(ROTATING_ROLES[0]);
+  const progressRef = useRef(null);
+  const cursorGlowRef = useRef(null);
+
+  /* Typing / rotating role words in the hero */
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return undefined;
+    }
+    let roleIndex = 0;
+    let charIndex = ROTATING_ROLES[0].length;
+    let deleting = true;
+    let timer;
+    const step = () => {
+      const word = ROTATING_ROLES[roleIndex];
+      if (deleting) {
+        charIndex -= 1;
+        setRoleText(word.slice(0, Math.max(charIndex, 0)));
+        if (charIndex <= 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % ROTATING_ROLES.length;
+          timer = setTimeout(step, 320);
+          return;
+        }
+        timer = setTimeout(step, 34);
+      } else {
+        const nextWord = ROTATING_ROLES[roleIndex];
+        charIndex += 1;
+        setRoleText(nextWord.slice(0, charIndex));
+        if (charIndex >= nextWord.length) {
+          deleting = true;
+          timer = setTimeout(step, 1900);
+          return;
+        }
+        timer = setTimeout(step, 62);
+      }
+    };
+    timer = setTimeout(step, 2100);
+    return () => clearTimeout(timer);
+  }, []);
+
+  /* Scroll progress bar + desktop cursor glow */
+  useEffect(() => {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let ticking = false;
+
+    const updateProgress = () => {
+      ticking = false;
+      const bar = progressRef.current;
+      if (!bar) return;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateProgress);
+      }
+    };
+    const onPointerMove = (event) => {
+      const glow = cursorGlowRef.current;
+      if (glow) {
+        glow.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+        glow.style.opacity = "1";
+      }
+    };
+
+    updateProgress();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    if (finePointer && !reduced) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+    }
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("pointermove", onPointerMove);
+    };
+  }, []);
+
+  /* Card tilt + shine tracking (desktop, motion-safe) */
+  const handleTilt = (event) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    el.style.setProperty("--mx", `${x * 100}%`);
+    el.style.setProperty("--my", `${y * 100}%`);
+    el.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
+    el.style.setProperty("--rx", `${(0.5 - y) * 7}deg`);
+  };
+  const resetTilt = (event) => {
+    const el = event.currentTarget;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  };
+  const tiltProps = { onMouseMove: handleTilt, onMouseLeave: resetTilt };
+
+  /* Gentle magnetic pull on primary buttons */
+  const handleMagnetic = (event) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty("--bx", `${(event.clientX - rect.left - rect.width / 2) * 0.12}px`);
+    el.style.setProperty("--by", `${(event.clientY - rect.top - rect.height / 2) * 0.22}px`);
+  };
+  const resetMagnetic = (event) => {
+    event.currentTarget.style.setProperty("--bx", "0px");
+    event.currentTarget.style.setProperty("--by", "0px");
+  };
+  const magneticProps = { onMouseMove: handleMagnetic, onMouseLeave: resetMagnetic };
+
+  /* Hero mouse parallax (CSS variables consumed by portrait/badges) */
+  const handleHeroParallax = (event) => {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+    event.currentTarget.style.setProperty("--px", x.toFixed(3));
+    event.currentTarget.style.setProperty("--py", y.toFixed(3));
+  };
 
   useEffect(() => {
     const revealEls = document.querySelectorAll(".reveal");
@@ -262,6 +464,11 @@ export default function App() {
         Skip to content
       </a>
 
+      <div className="scroll-progress" aria-hidden="true">
+        <div ref={progressRef} className="scroll-progress-bar" />
+      </div>
+      <div ref={cursorGlowRef} className="cursor-glow" aria-hidden="true" />
+
       <header className="site-header">
         <nav className="nav container" aria-label="Main navigation">
           <a className="brand" href="#home" onClick={() => setMenuOpen(false)}>
@@ -308,7 +515,18 @@ export default function App() {
 
       <main id="main">
         {/* ---------- Hero ---------- */}
-        <section id="home" className="hero" aria-labelledby="hero-heading">
+        <section
+          id="home"
+          className="hero"
+          aria-labelledby="hero-heading"
+          onMouseMove={handleHeroParallax}
+        >
+          <div className="aurora" aria-hidden="true">
+            <span className="aurora-blob aurora-blob-a" />
+            <span className="aurora-blob aurora-blob-b" />
+            <span className="aurora-blob aurora-blob-c" />
+            <span className="hero-grid-lines" />
+          </div>
           <div className="container hero-grid">
             <div className="hero-copy reveal is-visible">
               <p className="availability">
@@ -328,8 +546,19 @@ export default function App() {
                 user-focused websites with WordPress and React, and I care
                 about clean code that stays easy to maintain.
               </p>
+              <p className="hero-rotating">
+                <span className="visually-hidden">
+                  I build WordPress websites, React interfaces, WooCommerce
+                  stores, and fast, SEO-friendly sites.
+                </span>
+                <span aria-hidden="true">
+                  I build{" "}
+                  <span className="rotating-word">{roleText}</span>
+                  <span className="typing-caret" />
+                </span>
+              </p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#projects">
+                <a className="button button-primary" href="#projects" {...magneticProps}>
                   View my work
                 </a>
                 <a className="button button-ghost" href="#contact">
@@ -343,9 +572,31 @@ export default function App() {
                 <li>SEO</li>
                 <li>Performance</li>
               </ul>
+              <div className="stats-row" aria-label="Portfolio highlights">
+                {STATS.map((stat) => (
+                  <Stat key={stat.label} value={stat.value} label={stat.label} />
+                ))}
+              </div>
             </div>
 
             <div className="hero-media reveal is-visible">
+              <div className="portrait-orbit" aria-hidden="true" />
+              <span className="float-badge float-badge-wp" aria-hidden="true">
+                <span className="float-badge-dot dot-wp" />
+                WordPress
+              </span>
+              <span className="float-badge float-badge-react" aria-hidden="true">
+                <span className="float-badge-dot dot-react" />
+                React.js
+              </span>
+              <span className="float-badge float-badge-seo" aria-hidden="true">
+                <span className="float-badge-dot dot-seo" />
+                SEO
+              </span>
+              <span className="float-badge float-badge-ai" aria-hidden="true">
+                <span className="float-badge-dot dot-ai" />
+                AI + UX
+              </span>
               <div className="portrait-card">
                 <img
                   src="/My-Img.jpeg"
@@ -363,12 +614,27 @@ export default function App() {
           </div>
         </section>
 
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <div className="marquee-group" key={copy}>
+                {MARQUEE_ITEMS.map((item) => (
+                  <span className="marquee-item" key={`${copy}-${item}`}>
+                    {item}
+                    <span className="marquee-star">✦</span>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* ---------- About ---------- */}
         <section id="about" className="section" aria-labelledby="about-heading">
           <div className="container">
             <SectionHeading eyebrow="About" title="Turning ideas into fast, usable websites" />
             <div className="about-grid">
-              <div className="card reveal">
+              <div className="card reveal reveal-left">
                 <h3 id="about-heading" className="visually-hidden">
                   About Muhammad Nasir
                 </h3>
@@ -393,7 +659,7 @@ export default function App() {
               </div>
 
               <div className="about-side">
-                <div className="card reveal">
+                <div className="card reveal reveal-right" style={{ "--reveal-delay": "120ms" }}>
                   <h3>What I bring</h3>
                   <ul className="check-list">
                     <li>Performance-optimized, lightweight builds</li>
@@ -403,7 +669,7 @@ export default function App() {
                     <li>Clean, maintainable code</li>
                   </ul>
                 </div>
-                <div className="card card-accent reveal">
+                <div className="card card-accent reveal reveal-right" style={{ "--reveal-delay": "240ms" }}>
                   <h3>Currently learning</h3>
                   <p>
                     <strong>Golang</strong> for high-performance backend
@@ -430,10 +696,14 @@ export default function App() {
             </h3>
 
             <ol className="timeline">
-              {EXPERIENCE.map((job) => (
-                <li key={`${job.company}-${job.period}`} className="timeline-item reveal">
+              {EXPERIENCE.map((job, index) => (
+                <li
+                  key={`${job.company}-${job.period}`}
+                  className="timeline-item reveal reveal-right"
+                  style={{ "--reveal-delay": `${index * 130}ms` }}
+                >
                   <div className="timeline-marker" aria-hidden="true" />
-                  <article className="card timeline-card">
+                  <article className="card timeline-card tilt-card" {...tiltProps}>
                     <div className="timeline-head">
                       <div>
                         <h3>{job.role}</h3>
@@ -464,7 +734,7 @@ export default function App() {
               ))}
             </ol>
 
-            <article className="card education-card reveal">
+            <article className="card education-card reveal reveal-zoom">
               <p className="eyebrow">Education</p>
               <h3>Diploma of Associate Engineering — Computer Information Technology</h3>
               <p className="timeline-company">
@@ -491,8 +761,13 @@ export default function App() {
               Technologies grouped by area
             </h3>
             <div className="tech-grid">
-              {TECH_GROUPS.map((group) => (
-                <div key={group.title} className="card tech-card reveal">
+              {TECH_GROUPS.map((group, index) => (
+                <div
+                  key={group.title}
+                  className="card tech-card tilt-card reveal reveal-zoom"
+                  style={{ "--reveal-delay": `${index * 110}ms` }}
+                  {...tiltProps}
+                >
                   <h3>{group.title}</h3>
                   <ul className="chip-list">
                     {group.items.map((item) => (
@@ -517,8 +792,13 @@ export default function App() {
               Project list
             </h3>
             <div className="project-grid">
-              {PROJECTS.map((project) => (
-                <article key={project.title} className="card project-card reveal">
+              {PROJECTS.map((project, index) => (
+                <article
+                  key={project.title}
+                  className="card project-card tilt-card reveal"
+                  style={{ "--reveal-delay": `${(index % 2) * 130}ms` }}
+                  {...tiltProps}
+                >
                   <p className="project-type">{project.type}</p>
                   <h3>{project.title}</h3>
                   <p>{project.description}</p>
@@ -559,7 +839,12 @@ export default function App() {
             </h3>
             <div className="service-grid">
               {SERVICES.map((service, index) => (
-                <article key={service.title} className="card service-card reveal">
+                <article
+                  key={service.title}
+                  className="card service-card tilt-card reveal reveal-zoom"
+                  style={{ "--reveal-delay": `${(index % 3) * 110}ms` }}
+                  {...tiltProps}
+                >
                   <p className="service-number" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </p>
@@ -584,10 +869,12 @@ export default function App() {
             </h3>
 
             <div className="contact-grid">
-              {CONTACTS.map((contact) => (
+              {CONTACTS.map((contact, index) => (
                 <a
                   key={contact.label}
-                  className="card contact-card reveal"
+                  className="card contact-card tilt-card reveal"
+                  style={{ "--reveal-delay": `${index * 90}ms` }}
+                  {...tiltProps}
                   href={contact.href}
                   {...(contact.external
                     ? { target: "_blank", rel: "noopener noreferrer" }
@@ -600,7 +887,7 @@ export default function App() {
               ))}
             </div>
 
-            <div className="card cta-card reveal">
+            <div className="card cta-card reveal reveal-zoom">
               <h3>Ready to bring your project to life?</h3>
               <p>
                 Tell me about your website or idea — I&apos;ll reply with honest
@@ -612,6 +899,7 @@ export default function App() {
                   href="https://wa.me/923187295615?text=Hi%20Muhammad!%20I%20visited%20your%20portfolio%20and%20I%27d%20like%20to%20discuss%20a%20project."
                   target="_blank"
                   rel="noopener noreferrer"
+                  {...magneticProps}
                 >
                   Message on WhatsApp
                 </a>
